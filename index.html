@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-brand">
+        <h1 class="brand-title"><span aria-hidden="true">⏳</span> SkillSwap</h1>
+        <p class="brand-tagline">Share Your Skills. Earn Your Time.</p>
+        <span class="roll-badge" aria-label="Student Roll Number">Roll No: 2601010050</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="marketplace" aria-current="page">
+          <span aria-hidden="true">🛍️</span> Skill Marketplace
+        </button>
+        <button type="button" class="nav-btn" data-action="switch-tab" data-tab="wallet">
+          <span aria-hidden="true">💳</span> Credit Wallet
+        </button>
+        <button type="button" class="nav-btn" data-action="switch-tab" data-tab="sessions">
+          <span aria-hidden="true">📅</span> My Sessions
+        </button>
+        <button type="button" class="nav-btn" data-action="switch-tab" data-tab="mentor">
+          <span aria-hidden="true">⭐</span> Mentor Desk
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-primary btn-sm btn-block" data-action="open-guide">
+          ▶ How to Use (Video Guide)
+        </button>
+        <label for="member-switcher" class="sidebar-label">Switch Member</label>
+        <select id="member-switcher" class="member-select" aria-label="Switch active member"></select>
+        <button type="button" id="btn-reset-demo" class="btn btn-secondary btn-sm btn-block" data-action="open-reset">
+          Reset Demo
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <main class="main-content">
+    <!-- MODULE A: MARKETPLACE -->
+    <section id="tab-marketplace" class="tab-panel active" aria-labelledby="heading-marketplace">
+      <div class="panel-header">
+        <h2 id="heading-marketplace"><span aria-hidden="true">✨</span> Skill Marketplace</h2>
+        <p class="panel-subtitle">Browse peer-taught sessions. Pay with time credits; earn credits by teaching.</p>
+      </div>
+
+      <form id="filter-form" class="filters-bar" onsubmit="return false;">
+        <div class="filter-field filter-search">
+          <label for="filter-query">Search</label>
+          <input type="search" id="filter-query" placeholder="Search skill or mentor..." />
+        </div>
+        <div class="filter-field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Languages">Languages</option>
+            <option value="Music">Music</option>
+            <option value="Design">Design</option>
+            <option value="Academics">Academics</option>
+            <option value="Wellness">Wellness</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-level">Level</label>
+          <select id="filter-level">
+            <option value="">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-sort">Sort by</label>
+          <select id="filter-sort">
+            <option value="rating-desc">Rating: High to Low</option>
+            <option value="cost-asc">Cost: Low to High</option>
+            <option value="cost-desc">Cost: High to Low</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="btn btn-secondary" data-action="clear-filters">Clear filters</button>
+        </div>
+      </form>
+
+      <div id="marketplace-grid" class="offers-grid"></div>
+    </section>
+
+    <!-- MODULE B: WALLET -->
+    <section id="tab-wallet" class="tab-panel" aria-labelledby="heading-wallet" hidden>
+      <div class="panel-header">
+        <h2 id="heading-wallet">Time-Credit Wallet</h2>
+        <p class="panel-subtitle">Append-only ledger of all bookings, refunds, and teaching earnings.</p>
+      </div>
+      <div id="wallet-summary" class="wallet-summary card"></div>
+      <div id="wallet-ledger" class="ledger-container"></div>
+    </section>
+
+    <!-- MODULE D: MY SESSIONS -->
+    <section id="tab-sessions" class="tab-panel" aria-labelledby="heading-sessions" hidden>
+      <div class="panel-header">
+        <h2 id="heading-sessions">My Sessions</h2>
+        <p class="panel-subtitle">Sessions you have booked as a learner. Cancel or rate completed sessions.</p>
+      </div>
+      <div id="sessions-list" class="sessions-container"></div>
+    </section>
+
+    <!-- MODULE E: MENTOR DESK -->
+    <section id="tab-mentor" class="tab-panel" aria-labelledby="heading-mentor" hidden>
+      <div class="panel-header">
+        <h2 id="heading-mentor">Mentor Desk</h2>
+        <p class="panel-subtitle">Manage your offers, mark started sessions as completed, or publish a new offer.</p>
+      </div>
+
+      <div class="mentor-layout">
+        <div class="mentor-column">
+          <h3>Create New Offer</h3>
+          <form id="create-offer-form" class="card offer-form" novalidate>
+            <div id="offer-form-errors" class="form-errors" role="alert" hidden></div>
+
+            <div class="form-group">
+              <label for="offer-title">Skill Title (3–60 chars)</label>
+              <input type="text" id="offer-title" maxlength="60" required placeholder="e.g. Intro to Python Decorators" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="offer-category">Category</label>
+                <select id="offer-category" required>
+                  <option value="">Select category</option>
+                  <option value="Programming">Programming</option>
+                  <option value="Languages">Languages</option>
+                  <option value="Music">Music</option>
+                  <option value="Design">Design</option>
+                  <option value="Academics">Academics</option>
+                  <option value="Wellness">Wellness</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="offer-level">Level</label>
+                <select id="offer-level" required>
+                  <option value="">Select level</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="offer-duration">Duration</label>
+                <select id="offer-duration" required>
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="offer-cost">Cost (1–5 credits)</label>
+                <input type="number" id="offer-cost" min="1" max="5" step="1" value="2" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="slots-header">
+                <label>Time Slots (future date/time)</label>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="add-slot-input">+ Add Slot</button>
+              </div>
+              <div id="offer-slots-inputs" class="slots-inputs-list"></div>
+            </div>
+
+            <button type="submit" id="btn-create-offer" class="btn btn-primary btn-block">Publish Offer</button>
+          </form>
+        </div>
+
+        <div class="mentor-column">
+          <h3>Your Offers</h3>
+          <div id="mentor-offers-list" class="mentor-offers-list"></div>
+
+          <h3 class="mt-lg">Bookings on Your Offers</h3>
+          <div id="mentor-bookings-list" class="sessions-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row">
+      <span>SkillSwap &bull; Peer Time-Credit Platform</span>
+      <button type="button" id="btn-run-tests" class="btn btn-secondary btn-sm" data-action="run-self-tests">
+        Run self-tests
+      </button>
+    </div>
+    <div id="self-test-results" class="self-test-results" hidden></div>
+  </footer>
+    </div>
+  </div>
+
+  <!-- Modal Dialog (Slot Picker / Confirm Cancel / Confirm Reset) -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Dialog</h3>
+        <button type="button" class="btn-icon" data-action="close-modal" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
